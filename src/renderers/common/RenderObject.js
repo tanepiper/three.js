@@ -933,6 +933,10 @@ class RenderObject {
 
 		cacheKey += ( material.alphaToCoverage === true && renderer.currentSamples > 0 ) ? '1,' : '0,';
 
+		// a node build depends on whether the render target is multisampled, e.g. when sampling viewportDepthTexture()
+
+		cacheKey += ( renderer.currentSamples > 1 ) ? '1,' : '0,';
+
 		cacheKey += object.receiveShadow + ',';
 
 		return hashString( cacheKey );
